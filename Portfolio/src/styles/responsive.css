@@ -1,0 +1,264 @@
+@media (max-width: 900px), (max-height: 699px), (prefers-reduced-motion: reduce) {
+  #work {
+    height: auto;
+    padding-block: 16svh;
+  }
+  .gallery {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .strip {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .strip article {
+    width: auto;
+  }
+  .strip .more {
+    grid-column: 1/-1;
+    width: 100%;
+    border-top: 1px solid var(--rule);
+    font-size: 32px;
+  }
+  .illustration {
+    max-height: none;
+  }
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .stage-anchor {
+    position: absolute;
+    width: 100%;
+  }
+  #about div {
+    width: min(100%, 720px);
+    margin: auto;
+  }
+  #services {
+    min-height: auto;
+    gap: 3em;
+  }
+  .services {
+    width: 53%;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --edge: 5vw;
+    --gutter: 7vw;
+  }
+  header {
+    align-items: flex-start;
+    padding: 20px var(--edge) 40px;
+  }
+  .monogram {
+    font-size: 19px;
+  }
+  nav {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    font-size: 12px;
+  }
+  nav a {
+    height: 20px;
+    line-height: 20px;
+    text-shadow: 0 1px 5px var(--ink);
+  }
+  .email,
+  aside {
+    display: none;
+  }
+  .resume {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    right: 2vw;
+    font-size: 12px;
+    bottom: 4svh;
+  }
+  .resume svg {
+    transform: rotate(90deg);
+  }
+  .intro {
+    padding-top: 24px;
+  }
+  #home {
+    text-align: center;
+    padding: 0;
+  }
+  .identity,
+  .profession {
+    position: absolute;
+    width: 100%;
+  }
+  .identity {
+    bottom: 70svh;
+  }
+  .profession {
+    top: 76svh;
+  }
+  #home p {
+    font-size: min(5.1vw, 2.9svh);
+  }
+  h1,
+  .role {
+    font-size: min(8.1vw, 4.8svh);
+  }
+  #home::before {
+    background: radial-gradient(ellipse 56% 34% at center, #977bff2e, transparent);
+  }
+  .stage strong {
+    font-size: 23vw;
+  }
+  .down {
+    bottom: 0.8svh;
+    padding: 6px;
+  }
+  .down svg {
+    height: 3.6svh;
+  }
+  #about,
+  #services,
+  .career,
+  .stack,
+  #work,
+  footer {
+    min-height: auto;
+    padding: clamp(110px, 15svh, 180px) 10vw 10svh var(--gutter);
+  }
+  #about p {
+    font-size: clamp(22px, 4vw, 32px);
+  }
+  #services {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #services h2 {
+    font-size: clamp(48px, 10vw, 80px);
+  }
+  .services {
+    width: 100%;
+  }
+  details {
+    padding: 0 5vw;
+  }
+  .career h2 {
+    margin-bottom: 1em;
+    max-width: 100%;
+    font-size: clamp(37px, 7vw, 58px);
+  }
+  .line::before,
+  .line::after {
+    left: 4px;
+  }
+  .line article {
+    grid-template-columns: 1fr;
+    gap: 1.3em;
+    padding: 2em 0 2em 8vw;
+  }
+  .line article div:first-child {
+    text-align: left;
+  }
+  #work {
+    width: 100%;
+  }
+  .strip {
+    display: block;
+    border: 0;
+  }
+  .strip article,
+  .strip article:nth-child(2) {
+    flex-direction: column;
+    padding: 32px 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    gap: 24px;
+  }
+  .strip h3 {
+    font-size: 26px;
+  }
+  .art > svg:last-child {
+    opacity: 1;
+    transform: none;
+    width: 36px;
+    height: 36px;
+  }
+  .skill-row {
+    display: contents;
+  }
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8em 0.3em;
+  }
+  .skill-row button {
+    width: 100%;
+    padding: 0;
+    font-size: 13px;
+  }
+  .stack h2,
+  .actions {
+    grid-column: 1/-1;
+    margin-bottom: 0.4em;
+  }
+  .actions {
+    margin-top: 2em;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .actions a {
+    gap: 10px;
+    padding: 14px 19px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .contact-grid a {
+    overflow-wrap: anywhere;
+  }
+  footer {
+    gap: 8svh;
+  }
+  footer h2 {
+    font-size: 8vw;
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes about-entry {
+      from {
+        opacity: 0;
+        transform: translateY(45px);
+      }
+    }
+    #about div {
+      animation: about-entry both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .intro,
+  .pointer,
+  .role span + span,
+  .line::after {
+    display: none;
+  }
+  .line article {
+    opacity: 1;
+    transform: none;
+  }
+  .line::before {
+    background: var(--rule);
+  }
+}

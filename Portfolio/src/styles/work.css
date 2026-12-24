@@ -1,0 +1,185 @@
+#work {
+  margin: auto;
+  width: 82%;
+  height: calc(100svh + var(--travel, 0px));
+}
+.gallery {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+.gallery h2 {
+  margin-bottom: 4svh;
+  width: max-content;
+}
+.strip {
+  display: flex;
+  width: max-content;
+  border-block: 1px solid var(--rule);
+  position: relative;
+}
+.strip article {
+  width: 41vw;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3.3svh, 48px) 2.25vw;
+  border-left: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: 3svh;
+}
+.strip article:nth-child(2) {
+  flex-direction: column-reverse;
+}
+.strip h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(22px, 2.1vw, 48px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.45em;
+}
+.strip h3 span {
+  color: var(--violet);
+  font-size: 1.28em;
+}
+.project-copy {
+  font-size: clamp(15px, min(1.23vw, 2.27svh), 24px);
+}
+.project-copy p,
+.project-copy small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.48em;
+}
+.links,
+.actions,
+.links a,
+.actions a,
+.more a,
+.contact-grid div:last-child a {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.links {
+  column-gap: 1.2em;
+  flex-wrap: wrap;
+  margin-top: 1em;
+  font-weight: 550;
+}
+.links button {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.links .preview-trigger {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.preview {
+  width: min(90%, 500px);
+  padding: clamp(20px, 4vw, 36px);
+  color: var(--white);
+  background: #18121e;
+  border: 1px solid var(--rule);
+  font-size: 16px;
+  font-weight: 430;
+  line-height: 1.5;
+}
+.preview::backdrop {
+  background: #060208d4;
+}
+.preview form {
+  float: right;
+}
+.preview form button {
+  font-size: 28px;
+  line-height: 1;
+  padding: 0.1em 0.3em;
+}
+.preview h2 {
+  font-size: 34px;
+  margin: 0;
+}
+.preview h3 {
+  font-size: 23px;
+}
+.preview p {
+  color: var(--muted);
+  margin: 0.75em 0 1.25em;
+}
+.role-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin: 1.5em 0;
+}
+.role-options button,
+.preview > button {
+  border: 1px solid var(--rule);
+  padding: 0.45em 0.75em;
+  margin-right: 0.25em;
+}
+.preview button[aria-pressed='true'],
+.preview > button:first-of-type:enabled {
+  color: var(--ink);
+  background: var(--violet);
+}
+.preview button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.links svg {
+  width: 1em;
+  color: var(--violet);
+}
+.art {
+  position: relative;
+  overflow: hidden;
+  background: #110f2a;
+}
+.illustration {
+  width: 100%;
+  height: auto;
+  max-height: 28svh;
+  transition: transform 0.55s;
+}
+.art > svg:last-child {
+  position: absolute;
+  right: 5%;
+  bottom: 9%;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  transition: 0.4s;
+}
+.art:is(:hover, :focus-visible) .illustration {
+  transform: scale(1.065);
+}
+.art:is(:hover, :focus-visible) > svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+.strip .more {
+  align-items: center;
+  justify-content: center;
+  width: 31vw;
+  border-right: 1px solid var(--rule);
+  font-size: 3.3vw;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.more svg {
+  color: var(--violet);
+}
