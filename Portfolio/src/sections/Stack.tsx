@@ -1,6 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { skills, socials, mail } from '../data/portfolio'
-import { Arrow } from '../components/Arrow'
+import { skills } from '../data/portfolio'
 
 export function Stack() {
   const [active, toggle] = useState('')
@@ -30,14 +29,6 @@ export function Stack() {
           ))}
         </div>
       ))}
-      <div className="actions">
-        <a href={socials[2].url} target="_blank" rel="noreferrer">
-          LeetCode <Arrow />
-        </a>
-        <a href={mail}>
-          Hire me <Arrow />
-        </a>
-      </div>
     </section>
   )
 }

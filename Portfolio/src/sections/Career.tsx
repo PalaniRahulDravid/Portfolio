@@ -31,7 +31,7 @@ export function Career() {
     }
   }, [])
   return (
-    <section className="career">
+    <section id="career" className="career">
       <h2>My career &amp; experience</h2>
       <div className="line" ref={line}>
         {career.map(({ year, role, place, dates, text }, i) => (

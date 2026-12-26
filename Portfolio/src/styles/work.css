@@ -31,7 +31,7 @@
   justify-content: space-between;
   gap: 3svh;
 }
-.strip article:nth-child(2) {
+.strip article:nth-child(even) {
   flex-direction: column-reverse;
 }
 .strip h3 {
@@ -57,11 +57,8 @@
   margin-top: 0.48em;
 }
 .links,
-.actions,
 .links a,
-.actions a,
-.more a,
-.contact-grid div:last-child a {
+.more a {
   display: flex;
   align-items: center;
   gap: 0.45em;
@@ -78,63 +75,15 @@
   padding: 0;
   background: none;
 }
-.links .preview-trigger {
+.links .open-study {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: center;
   color: var(--violet);
+}
+.links button:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
-}
-.preview {
-  width: min(90%, 500px);
-  padding: clamp(20px, 4vw, 36px);
-  color: var(--white);
-  background: #18121e;
-  border: 1px solid var(--rule);
-  font-size: 16px;
-  font-weight: 430;
-  line-height: 1.5;
-}
-.preview::backdrop {
-  background: #060208d4;
-}
-.preview form {
-  float: right;
-}
-.preview form button {
-  font-size: 28px;
-  line-height: 1;
-  padding: 0.1em 0.3em;
-}
-.preview h2 {
-  font-size: 34px;
-  margin: 0;
-}
-.preview h3 {
-  font-size: 23px;
-}
-.preview p {
-  color: var(--muted);
-  margin: 0.75em 0 1.25em;
-}
-.role-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45em;
-  margin: 1.5em 0;
-}
-.role-options button,
-.preview > button {
-  border: 1px solid var(--rule);
-  padding: 0.45em 0.75em;
-  margin-right: 0.25em;
-}
-.preview button[aria-pressed='true'],
-.preview > button:first-of-type:enabled {
-  color: var(--ink);
-  background: var(--violet);
-}
-.preview button:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 .links svg {
   width: 1em;
@@ -143,12 +92,19 @@
 .art {
   position: relative;
   overflow: hidden;
-  background: #110f2a;
+  background: var(--ink);
+  padding: 0;
+  border: 0;
+  width: 100%;
+  align-self: center;
 }
 .illustration {
   width: 100%;
   height: auto;
-  max-height: 28svh;
+  display: block;
+  object-fit: contain;
+  aspect-ratio: 2.09;
+  max-height: 29svh;
   transition: transform 0.55s;
 }
 .art > svg:last-child {

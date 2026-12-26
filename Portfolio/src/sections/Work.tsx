@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { projects, socials } from '../data/portfolio'
-import { InfoVersePreview } from '../components/InfoVersePreview'
-import { Artwork } from '../components/Artwork'
+import { useEffect, useRef, useState } from 'react'
+import { projects, socials, type Project } from '../data/portfolio'
+import { CaseStudy, ProjectLinks } from '../components/CaseStudy'
 import { Arrow } from '../components/Arrow'
 
 export function Work() {
+  const [study, setStudy] = useState<Project | null>(null)
   const work = useRef<HTMLElement>(null)
   useEffect(() => {
     const section = work.current!
@@ -54,36 +54,43 @@ export function Work() {
       <div className="gallery">
         <h2>My Work</h2>
         <div className="strip">
-          {projects.map(({ name, title, summary, stack, demo, source, offline }, i) => (
-            <article key={name}>
+          {projects.map((project, i) => (
+            <article key={project.name}>
               <div className="project-copy">
                 <h3>
                   <span>0{i + 1}</span>
-                  {name}
+                  {project.name}
                 </h3>
-                <strong>{title}</strong>
-                <p>{summary}</p>
-                <small>{stack}</small>
+                <strong>{project.title}</strong>
+                <p>{project.summary}</p>
+                <small>{project.stack}</small>
                 <div className="links">
-                  <a href={demo} target="_blank" rel="noreferrer">
-                    Live demo{offline ? ' (offline)' : ''} <Arrow />
-                  </a>
-                  <a href={source} target="_blank" rel="noreferrer">
-                    Source code <Arrow />
-                  </a>
-                  {offline && <InfoVersePreview />}
+                  <button
+                    className="open-study"
+                    aria-label={project.name + ' case study'}
+                    aria-haspopup="dialog"
+                    onClick={() => setStudy(project)}
+                  >
+                    Case study <Arrow />
+                  </button>
+                  <ProjectLinks project={project} />
                 </div>
               </div>
-              <a
-                href={demo}
-                aria-label={'Open ' + name + ' live demo'}
-                target="_blank"
-                rel="noreferrer"
+              <button
                 className="art"
+                aria-haspopup="dialog"
+                aria-label={'View ' + project.name + ' case study'}
+                onClick={() => setStudy(project)}
               >
-                <Artwork index={i} />
+                <img
+                  className="illustration"
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  decoding="sync"
+                />
                 <Arrow />
-              </a>
+              </button>
             </article>
           ))}
           <article className="more">
@@ -94,6 +101,7 @@ export function Work() {
           </article>
         </div>
       </div>
+      {study && <CaseStudy project={study} onClose={() => setStudy(null)} />}
     </section>
   )
 }

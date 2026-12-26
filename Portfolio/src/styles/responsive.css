@@ -49,22 +49,23 @@
     --gutter: 7vw;
   }
   header {
-    align-items: flex-start;
-    padding: 20px var(--edge) 40px;
+    padding: max(9px, env(safe-area-inset-top)) var(--edge) 9px;
+    background: #0b080ce0;
+    backdrop-filter: blur(12px);
   }
   .monogram {
     font-size: 19px;
   }
   nav {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    font-size: 12px;
+    gap: clamp(14px, 4.5vw, 36px);
+    font-size: clamp(12px, 3vw, 14px);
+    letter-spacing: 0.04em;
   }
   nav a {
-    height: 20px;
-    line-height: 20px;
-    text-shadow: 0 1px 5px var(--ink);
+    height: 44px;
+    line-height: 44px;
+    min-width: 44px;
+    text-align: center;
   }
   .email,
   aside {
@@ -91,6 +92,11 @@
   .profession {
     position: absolute;
     width: 100%;
+  }
+  .availability {
+    position: static;
+    margin-top: 0.8em;
+    font-size: clamp(11px, 1.6svh, 15px);
   }
   .identity {
     bottom: 70svh;
@@ -122,8 +128,7 @@
   #services,
   .career,
   .stack,
-  #work,
-  footer {
+  #work {
     min-height: auto;
     padding: clamp(110px, 15svh, 180px) 10vw 10svh var(--gutter);
   }
@@ -140,7 +145,7 @@
   .services {
     width: 100%;
   }
-  details {
+  .services details {
     padding: 0 5vw;
   }
   .career h2 {
@@ -168,15 +173,25 @@
     border: 0;
   }
   .strip article,
-  .strip article:nth-child(2) {
+  .strip article:nth-child(even) {
     flex-direction: column;
     padding: 32px 0;
     border: 0;
     border-top: 1px solid var(--rule);
     gap: 24px;
   }
+  .links {
+    margin-top: 0.6em;
+    column-gap: clamp(10px, 4vw, 28px);
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+  .links a,
+  .links .open-study {
+    min-height: 44px;
+    gap: 0.24em;
+  }
   .strip h3 {
-    font-size: 26px;
+    font-size: clamp(21px, 6.6vw, 26px);
   }
   .art > svg:last-child {
     opacity: 1;
@@ -188,41 +203,39 @@
     display: contents;
   }
   .stack {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.8em 0.3em;
   }
   .skill-row button {
-    width: 100%;
+    width: calc((100% - 0.6rem) / 3);
     padding: 0;
     font-size: 13px;
   }
-  .stack h2,
-  .actions {
-    grid-column: 1/-1;
+  .stack h2 {
+    flex-basis: 100%;
     margin-bottom: 0.4em;
   }
-  .actions {
-    margin-top: 2em;
-    gap: 10px;
-    flex-wrap: wrap;
+}
+@media (max-width: 379px) {
+  .links {
+    justify-content: space-between;
   }
-  .actions a {
-    gap: 10px;
-    padding: 14px 19px;
+  .links svg {
+    display: none;
   }
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
+}
+@media (max-width: 900px) and (max-height: 650px) {
+  .availability {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
   }
-  .contact-grid a {
-    overflow-wrap: anywhere;
-  }
-  footer {
-    gap: 8svh;
-  }
-  footer h2 {
-    font-size: 8vw;
+  .identity {
+    bottom: 72svh;
   }
 }
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {

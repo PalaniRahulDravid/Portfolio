@@ -1,6 +1,5 @@
 .career,
-.stack,
-footer {
+.stack {
   padding: 14svh var(--gutter);
 }
 .career h2 {

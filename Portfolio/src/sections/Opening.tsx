@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { bio, name, roles, services } from '../data/portfolio'
+import { availability, bio, name, roles, services } from '../data/portfolio'
 import { reduced } from '../motion'
 const Stage = lazy(() => import('../scene/Stage'))
 const [firstName, ...otherNames] = name.split(' ')
@@ -18,6 +18,9 @@ export function Opening() {
             <br />
             {otherNames.join(' ')}
           </h1>
+          <a className="availability" href="#contact">
+            {availability}
+          </a>
         </div>
         <div className="profession">
           <p>A</p>

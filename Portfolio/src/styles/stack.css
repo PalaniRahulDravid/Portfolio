@@ -1,0 +1,96 @@
+.stack {
+  text-align: center;
+  padding-block: 15svh 8svh;
+}
+.stack h2 {
+  text-transform: uppercase;
+  margin: 0 auto 1.2em;
+  width: fit-content;
+}
+.skill-row {
+  display: flex;
+  justify-content: center;
+  margin: 2em auto;
+}
+.skill-row button {
+  width: 10vw;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: clamp(14px, 1.06vw, 22px);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.9em;
+  color: color-mix(in srgb, var(--skill-color, var(--white)) 60%, var(--white));
+  transition: color 0.25s;
+  padding: 0.5em;
+}
+.skill-row svg {
+  width: 2.5em;
+  height: 2.5em;
+}
+.skill-icon {
+  position: relative;
+  color: var(--skill-color, inherit);
+  transition: color 0.25s;
+}
+.skill-row button:is(:focus-visible, [aria-pressed='true']) {
+  --skill-color: var(--accent);
+  --skill-active: 1;
+  --skill-animation: skill-pop;
+  --orbit-animation: skill-orbit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-row button:hover {
+    --skill-color: var(--accent);
+    --skill-active: 1;
+    --skill-animation: skill-pop;
+    --orbit-animation: skill-orbit;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-icon {
+    transform: translateY(calc(-0.5em * var(--skill-active, 0)));
+    transition:
+      transform 0.3s ease-out,
+      color 0.25s;
+  }
+  .skill-icon svg {
+    animation: var(--skill-animation, none) 0.6s ease-out;
+  }
+  .skill-icon::before,
+  .skill-icon::after {
+    content: '';
+    position: absolute;
+    inset: -0.65em;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: var(--skill-active, 0);
+    transition: opacity 0.25s;
+  }
+  .skill-icon::before {
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    box-shadow: 0 0 1.1em color-mix(in srgb, currentColor 24%, transparent);
+  }
+  .skill-icon::after {
+    background: radial-gradient(circle at 50% 0.18em, currentColor 0.18em, transparent 0.22em);
+    animation: var(--orbit-animation, none) 1.8s linear infinite;
+  }
+}
+@keyframes skill-pop {
+  35% {
+    transform: scale(1.18) rotate(-10deg);
+  }
+  65% {
+    transform: scale(0.97) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes skill-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}

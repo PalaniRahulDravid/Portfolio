@@ -267,7 +267,9 @@ aside svg {
   inset: -15px;
   border: 1px solid #dac0ff66;
   border-radius: 50%;
-  transition: transform 0.24s ease-out, border-color 0.2s;
+  transition:
+    transform 0.24s ease-out,
+    border-color 0.2s;
 }
 .pointer.over:before {
   transform: scale(2.6);

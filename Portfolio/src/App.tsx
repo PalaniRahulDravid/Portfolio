@@ -9,6 +9,20 @@ import { Contact } from './sections/Contact'
 
 export function App() {
   useEffect(() => {
+    const originalTitle = document.title
+    function updateTitle() {
+      document.title = document.hidden ? 'Come back! 🥺' : originalTitle
+    }
+
+    updateTitle()
+    document.addEventListener('visibilitychange', updateTitle)
+    return () => {
+      document.removeEventListener('visibilitychange', updateTitle)
+      document.title = originalTitle
+    }
+  }, [])
+
+  useEffect(() => {
     const id = window.location.hash.slice(1)
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])

@@ -38,7 +38,7 @@ export function Navigation() {
         <a className="email" href={mail}>
           {email}
         </a>
-        <nav>
+        <nav aria-label="Main">
           {['About', 'Work', 'Contact'].map((label) => (
             <a key={label} href={'#' + label.toLowerCase()}>
               <span>{label}</span>
