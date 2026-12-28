@@ -75,7 +75,9 @@
   border-radius: 50%;
   box-shadow: 0 0 11px #71fdb878;
 }
-.identity,
+.identity > p,
+.identity h1,
+.identity .availability,
 .profession {
   animation: arrive 0.8s 1.15s backwards;
 }

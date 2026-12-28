@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { availability, bio, name, roles, services } from '../data/portfolio'
+import { Portraits } from '../components/Portraits'
+import { availability, bio, roles, services } from '../data/portfolio'
 import { reduced } from '../motion'
 const Stage = lazy(() => import('../scene/Stage'))
-const [firstName, ...otherNames] = name.split(' ')
 
 export function Opening() {
   return (
@@ -13,11 +13,7 @@ export function Opening() {
       <section id="home">
         <div className="identity">
           <p>Hello! I’m</p>
-          <h1>
-            {firstName}
-            <br />
-            {otherNames.join(' ')}
-          </h1>
+          <Portraits />
           <a className="availability" href="#contact">
             {availability}
           </a>

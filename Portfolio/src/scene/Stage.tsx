@@ -120,6 +120,7 @@ export default function Stage({ reduced }: { reduced: MediaQueryList }) {
       if (!compact.matches && !reduced.matches) invalidate()
     }
     function size() {
+      if (!host.clientWidth || !host.clientHeight) return
       width = host.clientWidth
       height = host.clientHeight
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65))
